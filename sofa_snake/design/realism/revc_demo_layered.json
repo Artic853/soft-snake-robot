@@ -1,0 +1,21 @@
+{
+ "name": "revc_demo_layered",
+ "travel_mm": 124.08733308414791,
+ "dx_mm": 124.07656255939357,
+ "advance_mm_cycle": 37.66893702481524,
+ "amp": 6.278940945449347,
+ "cmd": 8.897543365188323,
+ "roll_deg": 2.353686602705297,
+ "failed": 0,
+ "power_mW": 17.289483899219757,
+ "mass_g": 36.9072,
+ "EI": 1.090425e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 78.93881177902222,
+ "config": {
+  "mu_f": 0.003,
+  "eta": 10.0,
+  "laminate": "layered"
+ },
+ "n_pegs": 0
+}

@@ -1,0 +1,27 @@
+{
+ "name": "rigid_at_joints",
+ "T": 12.0,
+ "travel_mm": 176.61995026228314,
+ "dx_mm": 176.54316366612258,
+ "advance_mm_cycle": 53.500629576321884,
+ "amp": 6.548083681609432,
+ "cmd": 10.874775224119062,
+ "roll_deg": 11.248635503808025,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.11404779886934603,
+ "power_mW": 170.91312729687854,
+ "mass_g": 80.592,
+ "head_sway_deg": 16.614701621917366,
+ "wall_s": 290.63599276542664,
+ "config": {
+  "preset": "reve_base",
+  "n_layers": 60,
+  "alpha": 11.0,
+  "freq": 0.3,
+  "payload": "((0.0, 0.04, 0.005, 'camera + IMU + MCU/radio', 'rigid'), (0.04, 0.09, 0.0045, 'HV converter 500 V 0.5 W', 'rigid'), (0.54, 0.6, 0.0055, '1S LiPo 200 mAh', 'rigid'), (0.045000000000000005, 0.055, 0.00035, 'HV switch board 1', 'rigid'), (0.095, 0.10500000000000001, 0.00035, 'HV switch board 2', 'rigid'), (0.14500000000000002, 0.15500000000000003, 0.00035, 'HV switch board 3', 'rigid'), (0.195, 0.20500000000000002, 0.00035, 'HV switch board 4', 'rigid'), (0.245, 0.255, 0.00035, 'HV switch board 5', 'rigid'), (0.29500000000000004, 0.30500000000000005, 0.00035, 'HV switch board 6', 'rigid'), (0.34500000000000003, 0.35500000000000004, 0.00035, 'HV switch board 7', 'rigid'), (0.395, 0.405, 0.00035, 'HV switch board 8', 'rigid'), (0.445, 0.455, 0.00035, 'HV switch board 9', 'rigid'), (0.495, 0.505, 0.00035, 'HV switch board 10', 'rigid'), (0.545, 0.555, 0.00035, 'HV switch board 11', 'rigid'), (0.59, 0.6, 0.00035, 'HV switch board 12', 'rigid'), (0.0, 0.6, 0.0012, '3-wire bus (HV, GND, data)', 'flex'))"
+ },
+ "speed_mm_s": 16.33776465499712,
+ "freq": 0.3,
+ "speed_mm_s_t4": 16.33776465499712
+}

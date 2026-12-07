@@ -1,0 +1,22 @@
+{
+ "name": "tau_lo",
+ "T": 12.0,
+ "travel_mm": 874.2664986795756,
+ "dx_mm": 869.531031359775,
+ "advance_mm_cycle": 433.5433924813938,
+ "amp": 9.06860002854369,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6297815716329018,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 70.71008010787209,
+ "mass_g": 41.976,
+ "wall_s": 168.0706672668457,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "tau": 0.04
+ }
+}

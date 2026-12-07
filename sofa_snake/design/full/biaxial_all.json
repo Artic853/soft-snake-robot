@@ -1,0 +1,30 @@
+{
+ "name": "biaxial_all",
+ "T": 16.0,
+ "travel_mm": 71.92720248481326,
+ "dx_mm": 71.9215579297856,
+ "advance_mm_cycle": 19.795278909478515,
+ "amp": 5.304917350358637,
+ "cmd": 8.897543365188323,
+ "roll_deg": 5.539530439054589,
+ "failed": 0,
+ "bd_events": 1,
+ "bd_per_hour": 0.2367824336859714,
+ "power_mW": 73.3600100415448,
+ "mass_g": 51.476,
+ "wall_s": 235.6055121421814,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "I_drive": 0.0002,
+  "P_max": 0.5,
+  "rho_leak": 1000000000000.0,
+  "creep_beta": 0.1,
+  "creep_tau": 10.0,
+  "breakdown": true,
+  "self_clearing": true,
+  "payload": "((0.0, 0.05, 0.0045, 'HV converter 500 V 0.5 W'), (0.05, 0.1, 0.002, '24 HV switches + MCU'), (0.55, 0.6, 0.003, '1S LiPo 100 mAh'))",
+  "rough_amp": 0.0002,
+  "tether_N": 0.0
+ }
+}

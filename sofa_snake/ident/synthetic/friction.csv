@@ -1,0 +1,16 @@
+direction,normal_N,force_N
+forward,0.4118,0.00485
+forward,0.6177,0.00753
+forward,0.8236,0.01011
+forward,1.0295,0.01252
+forward,1.2354,0.01407
+backward,0.4118,0.00803
+backward,0.6177,0.01149
+backward,0.8236,0.01592
+backward,1.0295,0.01892
+backward,1.2354,0.02404
+sideways,0.4118,0.03857
+sideways,0.6177,0.05702
+sideways,0.8236,0.08076
+sideways,1.0295,0.09954
+sideways,1.2354,0.11641

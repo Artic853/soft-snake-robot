@@ -1,0 +1,22 @@
+{
+ "name": "fiber_slope5",
+ "T": 16.0,
+ "travel_mm": 35883.573316784976,
+ "dx_mm": -35882.34594006308,
+ "advance_mm_cycle": -11064.188775253018,
+ "amp": 25.185117299103506,
+ "cmd": 8.897543365188323,
+ "roll_deg": 5.546495752758853,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 305.2054867128553,
+ "mass_g": 41.976,
+ "wall_s": 215.29409837722778,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "slope_deg": 5.0
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "name": "imp_bristle_dt4",
+ "T": 12.0,
+ "travel_mm": 811.4629220943042,
+ "dx_mm": 811.4129623744185,
+ "advance_mm_cycle": 365.66223525283044,
+ "amp": 8.72082112283885,
+ "cmd": 10.874775224119062,
+ "roll_deg": 5.06504151345518,
+ "failed": 0,
+ "bd_events": 1,
+ "bd_per_hour": 0.09644315064847259,
+ "power_mW": 204.1828369057251,
+ "mass_g": 80.592,
+ "head_sway_deg": 36.302786847818176,
+ "wall_s": 103.42846179008484,
+ "config": {
+  "preset": "reve",
+  "friction_model": "bristle",
+  "dt": 0.004
+ },
+ "speed_mm_s": 88.95509184078227,
+ "freq": 0.3,
+ "speed_mm_s_t4": 94.70028182317056
+}

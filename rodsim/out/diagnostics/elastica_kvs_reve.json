@@ -1,0 +1,20 @@
+{
+ "name": "kvs_reve",
+ "sim": "PyElastica",
+ "T": 12.000000000117476,
+ "dx_mm": NaN,
+ "speed_mm_s": NaN,
+ "amp": NaN,
+ "cmd": 11.86339115358443,
+ "mass_g": 80.592,
+ "power_mW": NaN,
+ "wall_s": 124.29140663146973,
+ "head_sway_deg": NaN,
+ "turn_rate_deg_s": NaN,
+ "path_speed_mm_s": NaN,
+ "turn_radius_mm": Infinity,
+ "n_el": 60,
+ "dt": 5e-05,
+ "friction": "own",
+ "floor": "dismech"
+}

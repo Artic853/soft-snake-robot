@@ -1,0 +1,24 @@
+{
+ "name": "revdF_rough02",
+ "travel_mm": 513.9918706995626,
+ "dx_mm": 513.9629392563663,
+ "advance_mm_cycle": 170.10979814774717,
+ "amp": 8.026187495649046,
+ "cmd": 8.897543365188323,
+ "roll_deg": 6.379066249782829,
+ "failed": 0,
+ "power_mW": 63.75995757873376,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 80.96712613105774,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "film_span": "continuous",
+  "rough_amp": 0.0002
+ },
+ "n_pegs": 0
+}

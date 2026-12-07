@@ -1,0 +1,24 @@
+tau_r 0.429 s, tau_a 5.147 s; per-module output gains [18.99 16.01 16.1  16.1  16.1  16.1  16.1  16.1  16.1  16.1  16.1  16.09]
+K_f 0.625: f 0.399 Hz, lag  30.1 deg (29.4..30.2), amplitude 8.91 1/m (spread 0.00)
+K_f 1.000: f 0.250 Hz, lag  30.0 deg (29.4..30.2), amplitude 8.90 1/m (spread 0.00)
+K_f 1.667: f 0.150 Hz, lag  30.0 deg (29.4..30.1), amplitude 8.90 1/m (spread 0.00)
+bias: DC curvature = 17.23 (u - 0.500) 1/m inside the FOC range, max deviation from the line 0.46 1/m (R^2 0.9913)
+   u 0.05: DC  -9.41  amplitude  0.30  QUENCHED
+   u 0.10: DC  -7.21  amplitude  0.30  QUENCHED
+   u 0.15: DC  -5.00  amplitude  0.30  QUENCHED
+   u 0.20: DC  -3.94  amplitude  8.56  oscillates
+   u 0.25: DC  -3.94  amplitude  8.97  oscillates
+   u 0.30: DC  -3.59  amplitude  8.94  oscillates
+   u 0.35: DC  -2.96  amplitude  8.86  oscillates
+   u 0.40: DC  -1.77  amplitude  9.08  oscillates
+   u 0.45: DC  -0.95  amplitude  8.85  oscillates
+   u 0.50: DC  -0.00  amplitude  8.90  oscillates
+   u 0.55: DC   0.95  amplitude  8.95  oscillates
+   u 0.60: DC   1.80  amplitude  9.02  oscillates
+   u 0.65: DC   2.97  amplitude  9.11  oscillates
+   u 0.70: DC   3.64  amplitude  9.26  oscillates
+   u 0.75: DC   3.85  amplitude  9.16  oscillates
+   u 0.80: DC   3.83  amplitude  8.51  oscillates
+   u 0.85: DC   5.00  amplitude  0.30  QUENCHED
+   u 0.90: DC   7.21  amplitude  0.30  QUENCHED
+   u 0.95: DC   9.41  amplitude  0.30  QUENCHED

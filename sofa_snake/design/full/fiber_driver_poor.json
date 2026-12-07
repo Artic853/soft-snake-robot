@@ -1,0 +1,26 @@
+{
+ "name": "fiber_driver_poor",
+ "T": 16.0,
+ "travel_mm": 1325.4327405652696,
+ "dx_mm": 1324.1078571131768,
+ "advance_mm_cycle": 456.47031806620294,
+ "amp": 9.435470649001209,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.654038560647031,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 121.67994967548229,
+ "mass_g": 41.976,
+ "wall_s": 300.97784900665283,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "I_drive": 0.0001,
+  "P_max": 0.25,
+  "rho_leak": 100000000000.0,
+  "creep_beta": 0.3,
+  "creep_tau": 10.0
+ }
+}

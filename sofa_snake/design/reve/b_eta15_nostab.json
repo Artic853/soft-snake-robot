@@ -1,0 +1,25 @@
+{
+ "name": "b_eta15_nostab",
+ "T": 12.0,
+ "travel_mm": 981.9455988440014,
+ "dx_mm": 980.8623634385377,
+ "advance_mm_cycle": 438.36337258555375,
+ "amp": 11.481978831844415,
+ "cmd": 10.874775224119062,
+ "roll_deg": 4.844796162911824,
+ "failed": 0,
+ "bd_events": 1,
+ "bd_per_hour": 0.08009219774116536,
+ "power_mW": 221.16908044662716,
+ "mass_g": 80.592,
+ "head_sway_deg": 65.27485041115567,
+ "wall_s": 157.771817445755,
+ "config": {
+  "preset": "reve",
+  "friction_model": "bristle",
+  "head_stab": 0.0
+ },
+ "speed_mm_s": 108.14759493438116,
+ "freq": 0.3,
+ "speed_mm_s_t4": 115.02603766366703
+}

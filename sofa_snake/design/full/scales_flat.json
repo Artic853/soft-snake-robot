@@ -1,0 +1,22 @@
+{
+ "name": "scales_flat",
+ "T": 16.0,
+ "travel_mm": 1315.5753058050213,
+ "dx_mm": 1312.594829908831,
+ "advance_mm_cycle": 448.33143783116344,
+ "amp": 9.291343700746625,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6408583063542628,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 77.70010238935556,
+ "mass_g": 41.976,
+ "wall_s": 218.493980884552,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "mu_b_ratio": 5.0
+ }
+}

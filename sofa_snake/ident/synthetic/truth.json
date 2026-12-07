@@ -1,0 +1,15 @@
+{
+ "Es": 62000.0,
+ "rayleigh_k": 0.035,
+ "strip_gain": 0.8,
+ "mu_f": 0.012,
+ "mu_b_ratio": 1.6,
+ "eta": 8.0,
+ "I_drive": 0.00015,
+ "rho_leak": 300000000000.0,
+ "weibull_m": 10.0,
+ "E_bd0": 95000000.0,
+ "tau": 0.11,
+ "creep_beta": 0.15,
+ "creep_tau": 15.0
+}

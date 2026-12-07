@@ -1,0 +1,26 @@
+{
+ "name": "revd_real_tether",
+ "travel_mm": 32.32893396975087,
+ "dx_mm": 32.32003501552661,
+ "advance_mm_cycle": 8.861853847014848,
+ "amp": 4.880996264597573,
+ "cmd": 8.897543365188323,
+ "roll_deg": 8.013995525748024,
+ "failed": 0,
+ "power_mW": 61.30159703664395,
+ "mass_g": 40.7088,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 77.2742657661438,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "Kp": 1.0,
+  "Ki": 10.0,
+  "Kaw": 50.0,
+  "tether_N": 0.002
+ },
+ "n_pegs": 0
+}

@@ -1,0 +1,27 @@
+{
+ "name": "fiber_breakdown",
+ "T": 16.0,
+ "travel_mm": 1308.766494334969,
+ "dx_mm": 1308.7096256256705,
+ "advance_mm_cycle": 458.64431074082006,
+ "amp": 9.251858886678793,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6508503958926903,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.05669514055438148,
+ "power_mW": 82.21629661286724,
+ "mass_g": 41.976,
+ "wall_s": 212.72986340522766,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "I_drive": 0.0002,
+  "P_max": 0.5,
+  "rho_leak": 1000000000000.0,
+  "creep_beta": 0.1,
+  "creep_tau": 10.0,
+  "breakdown": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "name": "mu_f_hi",
+ "T": 12.0,
+ "travel_mm": 228.61674296108623,
+ "dx_mm": 228.61411848325918,
+ "advance_mm_cycle": 110.92029500273819,
+ "amp": 7.282180885407563,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.8224668598064258,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 72.74125562319924,
+ "mass_g": 41.976,
+ "wall_s": 178.09846019744873,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "mu_f": 0.016
+ }
+}

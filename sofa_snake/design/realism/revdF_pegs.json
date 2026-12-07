@@ -1,0 +1,24 @@
+{
+ "name": "revdF_pegs",
+ "travel_mm": 269.1299802931163,
+ "dx_mm": 268.45838068249736,
+ "advance_mm_cycle": 83.62076173849506,
+ "amp": 7.873486537561655,
+ "cmd": 8.897543365188323,
+ "roll_deg": 3.4096487941335885,
+ "failed": 0,
+ "power_mW": 65.43074969038928,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 17.759825692230105,
+ "wall_s": 178.46970391273499,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "film_span": "continuous",
+  "dt": 0.001
+ },
+ "n_pegs": 56
+}

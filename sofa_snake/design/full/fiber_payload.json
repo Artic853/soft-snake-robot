@@ -1,0 +1,22 @@
+{
+ "name": "fiber_payload",
+ "T": 16.0,
+ "travel_mm": 1162.5922359299914,
+ "dx_mm": 1159.625810901952,
+ "advance_mm_cycle": 419.4150903633516,
+ "amp": 9.394084754040065,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6322771110108714,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 77.00560109052734,
+ "mass_g": 51.476,
+ "wall_s": 366.8723876476288,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "payload": "((0.0, 0.05, 0.0045, 'HV converter 500 V 0.5 W'), (0.05, 0.1, 0.002, '24 HV switches + MCU'), (0.55, 0.6, 0.003, '1S LiPo 100 mAh'))"
+ }
+}

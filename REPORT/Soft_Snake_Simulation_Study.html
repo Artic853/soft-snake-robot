@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soft Snake Simulation Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a technical report in one reading column: summary figures, robot, method, results, limitations, next steps, appendices (parameters, design history, reproduction, references) */
+:root{
+  --bg:#f6f8f9; --surface:#ffffff; --ink:#18232b; --muted:#56656f; --rule:#d9e1e6; --link:#1f5f9e;
+  --sofa:#2f6fb5; --pyel:#1e7a42; --dism:#c8750f;
+  --chip-est:#fff1dc; --chip-est-ink:#7a4a05; --chip-ds:#e3f1e8; --chip-ds-ink:#1d5b35; --chip-des:#e7eef7; --chip-des-ink:#23466f;
+  --f-display:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11181d; --surface:#172129; --ink:#e3eaee; --muted:#9aabb6; --rule:#2a3843; --link:#7fb6ea;
+  --sofa:#6aa3e6; --pyel:#4fbf7d; --dism:#f0a04a;
+  --chip-est:#3a2a12; --chip-est-ink:#f3c98a; --chip-ds:#163423; --chip-ds-ink:#9fdcb6; --chip-des:#1b2c40; --chip-des-ink:#a9c8ec;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11181d; --surface:#172129; --ink:#e3eaee; --muted:#9aabb6; --rule:#2a3843; --link:#7fb6ea;
+  --sofa:#6aa3e6; --pyel:#4fbf7d; --dism:#f0a04a;
+  --chip-est:#3a2a12; --chip-est-ink:#f3c98a; --chip-ds:#163423; --chip-ds-ink:#9fdcb6; --chip-des:#1b2c40; --chip-des-ink:#a9c8ec;
+  color-scheme:dark}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15.5px; line-height:1.6}
+.wrap{max-width:1040px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:28px 72px}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+h1{font-size:clamp(30px,5vw,44px); letter-spacing:-0.01em; line-height:1.1}
+h2{font-size:25px; margin-bottom:10px}
+h3{font-size:17px; margin:22px 0 8px}
+p{margin:0 0 12px; max-width:74ch}
+ul.txt, ol.txt{max-width:74ch; margin:0 0 12px; padding-left:22px; display:flex; flex-direction:column; gap:6px}
+a{color:var(--link); text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--link); outline-offset:2px; border-radius:2px}
+code{font-family:var(--f-mono); font-size:0.88em}
+.kicker{font-family:var(--f-display); font-weight:600; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+.lede{max-width:72ch; color:var(--muted); margin-top:14px; font-size:16.5px}
+nav{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--rule); margin-top:24px}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg)}
+nav ul{list-style:none; margin:0; padding:10px 0; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px}
+nav a{text-decoration:none; color:var(--muted); font-weight:500}
+nav a:hover{color:var(--ink)}
+section{margin-top:48px; scroll-margin-top:60px}
+.note{color:var(--muted)}
+sup a{text-decoration:none; font-size:0.8em}
+/* key numbers */
+.kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:22px}
+.kpi{background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:14px 16px; min-width:0}
+.kpi .n{font-family:var(--f-display); font-size:28px; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums}
+.kpi .n small{font-size:15px; font-weight:500; color:var(--muted)}
+.kpi .l{font-size:13.5px; color:var(--muted); margin-top:4px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* simulators */
+.sims{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px}
+.sim{background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.sim-head{display:flex; align-items:center; gap:10px}
+.sim-head h3{margin:0}
+.dot{width:12px; height:12px; border-radius:50%; flex:none; display:inline-block}
+.ver{font-family:var(--f-mono); font-size:12px; color:var(--muted); margin-left:auto}
+.sim p{font-size:14px; color:var(--muted); margin:0}
+.links{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; font-size:14px}
+/* figures */
+.figs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:6px 0 16px}
+figure{margin:0; background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:12px; min-width:0; display:flex; flex-direction:column; gap:10px}
+figure.wide{grid-column:1 / -1}
+figure img{display:block; width:100%; height:auto; border-radius:4px; background:#fff}
+figcaption{font-size:14px; color:var(--muted)}
+figcaption b{color:var(--ink); font-weight:600}
+@media (max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
+/* tables */
+.tbl{overflow-x:auto; background:var(--surface); border:1px solid var(--rule); border-radius:8px; margin:6px 0 16px}
+table{border-collapse:collapse; width:100%; font-size:14px}
+table.wide{min-width:760px}
+th,td{text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--rule)}
+th{font-family:var(--f-display); font-weight:600; font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); background:var(--bg)}
+td.num, th.num{text-align:right; font-family:var(--f-mono); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.val{font-family:var(--f-mono); font-size:13px; font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--bg); font-family:var(--f-display); font-weight:600; color:var(--ink)}
+tr.hl td{font-weight:600}
+tr:last-child td{border-bottom:none}
+caption{caption-side:bottom; text-align:left; padding:8px 12px; font-size:13px; color:var(--muted)}
+.chip{display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap}
+.c-est{background:var(--chip-est); color:var(--chip-est-ink)}
+.c-ds{background:var(--chip-ds); color:var(--chip-ds-ink)}
+.c-des{background:var(--chip-des); color:var(--chip-des-ink)}
+.legend{display:flex; flex-wrap:wrap; gap:8px 18px; margin-bottom:10px; font-size:13px; color:var(--muted); align-items:center}
+.box{margin:8px 0 14px; padding:14px 16px; border:1px solid var(--rule); border-radius:8px; background:var(--surface); max-width:78ch}
+.box p:last-child, .box ul:last-child{margin-bottom:0}
+.box b{color:var(--ink)}
+/* references */
+ol.refs{margin:0; padding-left:26px; display:flex; flex-direction:column; gap:7px; font-size:14px; max-width:86ch}
+ol.refs li{scroll-margin-top:60px}
+ol.refs .what{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">Simulation study · Rev E · November 2026</div>
+    <h1>Soft snake robot driven by dielectric elastomer strips: a three-simulator study</h1>
+    <p class="lede">A 600 mm, 81 g soft snake robot, actuated by 24 dielectric elastomer strips and crawling on an anisotropic belly, was modelled in three independent open-source simulators: SOFA (3-D finite elements), PyElastica (Cosserat rod) and Py-DiSMech (discrete elastic rod). With the same friction law, damping and actuator electrics in all three, they agree on the cruising speed within 1 %. The study also identifies the two quantities that must be measured before building: strip force and forward belly friction.</p>
+    <div class="kpis" role="list">
+      <div class="kpi" role="listitem"><div class="n">≈125 <small>mm/s</small></div><div class="l">cruising speed over 40 s, all three simulators (0.2 body lengths/s)</div></div>
+      <div class="kpi" role="listitem"><div class="n">1 %</div><div class="l">spread between SOFA, PyElastica and Py-DiSMech on that speed</div></div>
+      <div class="kpi" role="listitem"><div class="n">0.45 <small>m</small></div><div class="l">turning radius at the strongest steering command tested</div></div>
+      <div class="kpi" role="listitem"><div class="n">−86 %</div><div class="l">speed if the strips are 20 % weaker than designed: the main risk</div></div>
+    </div>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#robot">1 Robot</a></li>
+      <li><a href="#method">2 Method</a></li>
+      <li><a href="#results">3 Results</a></li>
+      <li><a href="#limits">4 Limitations</a></li>
+      <li><a href="#next">5 Next steps</a></li>
+      <li><a href="#params">A Parameters</a></li>
+      <li><a href="#history">B Design history</a></li>
+      <li><a href="#run">C Reproduce</a></li>
+      <li><a href="#build">D Model build</a></li>
+      <li><a href="#refs">References</a></li>
+    </ul></nav>
+  </header>
+
+  <section id="robot">
+    <h2>1 · The robot (Rev E)</h2>
+    <p>A silicone body, 600 × 4.5 × 16 mm, is divided into 12 modules of 50 mm. Each module carries a pair of dielectric elastomer strips, one on each side face (40 mm electrodes, 60 layers of 10 µm silicone film, 450 V). Charging one side makes its film thin and expand, which bends the module sideways; a travelling curvature wave along the 12 modules produces lateral undulation. The belly slides forward easily and grips sideways and backward, which turns the undulation into forward motion, as in real snakes<sup><a href="#ref-14">14</a></sup>. Earlier soft snake robots were driven pneumatically<sup><a href="#ref-20">20</a></sup> and controlled with learned central-pattern-generator controllers<sup><a href="#ref-8">8</a></sup>; this design uses electrically driven dielectric elastomer strips instead.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Item</th><th>Value</th><th class="num">Mass</th></tr></thead>
+        <tbody>
+          <tr><td>Silicone body, 600 × 4.5 × 16 mm, 12 modules</td><td class="val">E<sub>s</sub> ≈ 50 kPa, 1100 kg/m³</td><td class="num">47.5 g</td></tr>
+          <tr><td>24 strips, film continuous along the body</td><td class="val">60 × 10 µm per strip, 450 V (45 V/µm)</td><td class="num">12.7 g</td></tr>
+          <tr><td>Head: camera, IMU, microcontroller and radio</td><td class="val">first 40 mm</td><td class="num">5.0 g</td></tr>
+          <tr><td>HV converter</td><td class="val">500 V, 0.5 W</td><td class="num">4.5 g</td></tr>
+          <tr><td>Battery</td><td class="val">1S LiPo, 200 mAh</td><td class="num">5.5 g</td></tr>
+          <tr><td>12 HV switch boards and a 3-wire bus</td><td class="val">flexible, on the back</td><td class="num">5.4 g</td></tr>
+          <tr class="hl"><td>Total</td><td class="val"></td><td class="num">80.6 g</td></tr>
+          <tr><td>Gait</td><td class="val" colspan="2">serpenoid curvature wave<sup><a href="#ref-19">19</a></sup>, 12 1/m, wavelength 600 mm, 0.30 Hz; PI curvature control at 200 Hz; camera head held by IMU feedback</td></tr>
+          <tr><td>Belly</td><td class="val" colspan="2">μ forward 0.01, backward ×5, sideways ×15 (engineered scales or small wheels<sup><a href="#ref-18">18</a></sup>)</td></tr>
+          <tr><td>Power</td><td class="val" colspan="2">≈200 mW while crawling</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>2 · Method</h2>
+    <h3>Three simulators</h3>
+    <p class="note">All three are open source and run on a Windows PC inside WSL (Ubuntu 24.04). Computer time is for 12 s of motion on one core.</p>
+    <div class="sims">
+      <article class="sim">
+        <div class="sim-head"><span class="dot" style="background:var(--sofa)"></span><h3>SOFA</h3><span class="ver">v24.06 · 201 s</span></div>
+        <p>3-D finite elements<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a></sup>: the silicone body as hexahedra (Neo-Hookean tetrahedra as a check), the films as their own element layer carrying the electric stress, penalty contact with the floor, rocks and slopes. Implicit Euler, direct solver, 2 ms steps.</p>
+        <ul class="links">
+          <li><a href="https://www.sofa-framework.org/download/" target="_blank" rel="noopener">sofa-framework.org: download</a></li>
+          <li><a href="https://www.github.com/sofa-framework/sofa/releases" target="_blank" rel="noopener">Source code (GitHub)</a> · <a href="https://sofapython3.readthedocs.io/en/latest/content/Installation.html" target="_blank" rel="noopener">SofaPython3</a></li>
+        </ul>
+      </article>
+      <article class="sim">
+        <div class="sim-head"><span class="dot" style="background:var(--pyel)"></span><h3>PyElastica</h3><span class="ver">1.0.0 · 100 s</span></div>
+        <p>Cosserat rod theory<sup><a href="#ref-3">3</a>,<a href="#ref-4">4</a></sup>: one rod that stretches, shears, bends and twists, with the body’s section stiffness and mass. Explicit Position Verlet, 50 µs steps, 60 elements. Strips act on the rod’s rest curvature.</p>
+        <ul class="links">
+          <li><a href="https://pyelastica.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener">Documentation</a> · <a href="https://pypi.org/project/pyelastica" target="_blank" rel="noopener">PyPI</a></li>
+          <li><a href="https://www.github.com/GazzolaLab/PyElastica/releases" target="_blank" rel="noopener">Source code (GitHub)</a></li>
+        </ul>
+      </article>
+      <article class="sim">
+        <div class="sim-head"><span class="dot" style="background:var(--dism)"></span><h3>Py-DiSMech</h3><span class="ver">Apr 2026 · 96 s</span></div>
+        <p>Discrete elastic rods<sup><a href="#ref-6">6</a></sup> in the DisMech framework<sup><a href="#ref-5">5</a>,<a href="#ref-7">7</a></sup>: one rod that bends and twists but cannot shear. Implicit Euler with Newton’s method, 2 ms steps, 60 elements.</p>
+        <ul class="links">
+          <li><a href="https://github.com/structuresComp/dismech-python" target="_blank" rel="noopener">Source code (GitHub)</a></li>
+          <li><a href="https://arxiv.org/pdf/2512.09911.pdf" target="_blank" rel="noopener">Py-DiSMech paper (arXiv)</a></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3>The same physics in all three</h3>
+    <ul class="txt">
+      <li><b>Belly friction:</b> one stick-slip “bristle” law<sup><a href="#ref-16">16</a>,<a href="#ref-17">17</a></sup> shared by all three. Each contact point carries a small deflection of the belly scales (0.5 mm), so loads below μN are held exactly and larger ones slide at μN, with separate limits forward, backward and sideways.</li>
+      <li><b>Strip force:</b> Maxwell pressure p = εE²<sup><a href="#ref-9">9</a></sup>, raised by the film stretch (true field), applied over the electroded length.</li>
+      <li><b>Strip electrics:</b> each strip is a capacitor with a leakage resistor, charged through a 0.2 mA switch from a 0.5 W converter. The model also includes pull-in failure<sup><a href="#ref-10">10</a></sup>, Weibull dielectric breakdown with field-accelerated ageing<sup><a href="#ref-12">12</a></sup>, self-clearing electrodes<sup><a href="#ref-13">13</a></sup>, and actuator lag and creep<sup><a href="#ref-11">11</a></sup>.</li>
+      <li><b>Damping:</b> the silicone’s Kelvin–Voigt damping (Rayleigh damping in SOFA). In PyElastica it is integrated implicitly, for bending and shear, so the explicit step stays stable.</li>
+      <li><b>Controller:</b> the same serpenoid reference, PI loop with anti-windup, and IMU head hold in all three.</li>
+    </ul>
+
+    <h3>Verification</h3>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th>Check</th><th>SOFA</th><th>PyElastica</th><th>Py-DiSMech</th></tr></thead>
+        <tbody>
+          <tr><td>Stiction: robot at rest on a 2° slope, slide in 4 s (old smooth law → stick-slip law)</td><td class="val">33.2 → 0.8 mm</td><td class="val">35.8 → 0.02 mm</td><td class="val">34.2 → 0.02 mm</td></tr>
+          <tr><td>Element count: Rev E speed at 60 / 120 elements</td><td class="val">mesh calibrated</td><td class="val">117.2 / 116.6 mm/s</td><td class="val">118.5 / 116.7 mm/s</td></tr>
+          <tr><td>Time step</td><td class="val">2 ms = 1 ms (78.6 mm/s)</td><td class="val">explicit, stability-limited</td><td class="val">2 ms vs 1 ms: 116.4 / 116.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">A bug in Py-DiSMech itself was found and compensated: its time stepper subtracts the gravity force twice, so every rod weighs double. A report has been drafted for its authors.</p>
+  </section>
+
+  <section id="results">
+    <h2>3 · Results</h2>
+    <h3>3.1 The three simulators agree on the design</h3>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th>Design (speed in mm/s)</th><th class="num">SOFA</th><th class="num">PyElastica</th><th class="num">Py-DiSMech</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Rev E, 40 s run</td></tr>
+          <tr class="hl"><td>Average speed over 40 s</td><td class="num">126.6</td><td class="num">125.6</td><td class="num">125.5</td></tr>
+          <tr><td>Speed per gait cycle, from the 3rd cycle on</td><td class="num">132.2 ± 5.2</td><td class="num">128.5 ± 0.6</td><td class="num">127.8 ± 0.2</td></tr>
+          <tr><td>Camera (head) swing</td><td class="num">±55°</td><td class="num">±49°</td><td class="num">±50°</td></tr>
+          <tr class="grp"><td colspan="4">12 s runs (the first cycle is still speeding up)</td></tr>
+          <tr class="hl"><td>Rev E</td><td class="num">108</td><td class="num">117</td><td class="num">119</td></tr>
+          <tr><td>Rev D (previous design, 51.5 g, 40 layers, 0.25 Hz)</td><td class="num">58</td><td class="num">79</td><td class="num">82</td></tr>
+          <tr><td>Rev E body on the Rev D gait</td><td class="num">24</td><td class="num">47</td><td class="num">38</td></tr>
+          <tr><td>Rev E with lower sideways grip (η 10), no head hold</td><td class="num">100</td><td class="num">93</td><td class="num">83</td></tr>
+          <tr><td>Same, with rigid circuit boards over the strips</td><td class="num">2</td><td class="num">60</td><td class="num">26</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For the tuned design the three models agree closely, once the first gait cycle is excluded. The slow and borderline designs remain model-dependent. The η 10 design sits on a knife edge: in Py-DiSMech, removing either the film creep or the converter’s power limit alone changes it from 83 to 110 mm/s. All three agree that rigid boards over the strips are a bad idea; SOFA’s 3-D body also rolls 56° onto its side under them, which a rod model cannot represent.</p>
+    <div class="figs">
+      <figure class="wide">
+        <img src="img/three_simulators.png" alt="Bar chart of crawling speed for five designs in SOFA, PyElastica and Py-DiSMech, and Rev E centroid travel over 12 s." loading="lazy" width="1820" height="676">
+        <figcaption><b>Figure 1.</b> The same designs in all three simulators (12 s runs, stick-slip belly), and Rev E’s forward travel over time.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/elastica_reve_3d.gif" alt="3-D animation of the snake crawling in PyElastica; strips light up with their voltage." loading="lazy" width="1280" height="640">
+        <figcaption><b>Figure 2a.</b> Rev E in PyElastica. Each strip is lit by its voltage; boards, battery and camera head on the back.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/dismech_reve_3d.gif" alt="3-D animation of the snake crawling in Py-DiSMech." loading="lazy" width="1280" height="640">
+        <figcaption><b>Figure 2b.</b> Rev E in Py-DiSMech, same renderer and controller.</figcaption>
+      </figure>
+    </div>
+
+    <h3>3.2 Long runs, camera, steering, sensitivity</h3>
+    <figure class="wide">
+      <img src="img/round2.png" alt="Six panels: speeds of five designs in three simulators; Rev E speed per gait cycle over 40 s; camera swing versus speed; turn rate versus steering command; sensitivity to unmeasured inputs; computer time per run." loading="lazy" width="2210" height="1235">
+      <figcaption><b>Figure 3.</b> (a) designs in all three simulators; (b) Rev E speed per gait cycle over 40 s; (c) camera swing against speed for the head-steadying options; (d) turn rate against steering command; (e) change in speed for ±20 % on each unmeasured input (Py-DiSMech); (f) computer time.</figcaption>
+    </figure>
+    <ul class="txt" style="margin-top:14px">
+      <li><b>Camera.</b> Holding the head steady with IMU feedback, plus a rate term, brings the swing to ±49° at full speed. Quieting the head module (<code>reve_steady</code>) gives ±39° for 10 % less speed in SOFA. Going further costs much more speed, so a small gimbal or software image stabilisation is the better route.</li>
+      <li><b>Steering.</b> Adding a curvature bias of 4 1/m to every module turns Rev E on a circle of 0.41–0.47 m at 12.5–14.1 °/s in the three simulators, with the path speed dropping only from 117 to 101 mm/s.</li>
+      <li><b>Sensitivity.</b> With each unmeasured input changed by ±20 %, only two matter: strip force (−20 % → −86 % speed) and forward belly friction (+20 % → −27 %). Sideways grip moves the speed by up to 8 %; silicone stiffness and damping, scale deflection, strip lag and backward grip by 2 % or less.</li>
+    </ul>
+
+    <h3>3.3 A design with margin: 75-layer strips (<code>reve75</code>)</h3>
+    <p>Rev E sits about 20 % above a cliff: with weaker strips the body can no longer bend against its own belly friction. A lower bend command does not help (13, 9 and 6 mm/s at 11, 10 and 9 1/m with −20 % strips). More film layers do:</p>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th>Speed in mm/s</th><th class="num">SOFA</th><th class="num">PyElastica</th><th class="num">Py-DiSMech</th></tr></thead>
+        <tbody>
+          <tr><td>Rev E (60 layers), strips 20 % weaker than designed, 12 s</td><td class="num">10</td><td class="num">–</td><td class="num">17</td></tr>
+          <tr><td>75 layers (+3.2 g), strips 20 % weaker, 12 s</td><td class="num">79</td><td class="num">–</td><td class="num">104</td></tr>
+          <tr class="hl"><td>75 layers, nominal strips, 40 s average</td><td class="num">131.5</td><td class="num">123.8</td><td class="num">103*</td></tr>
+          <tr><td>75 layers, power</td><td class="num">247 mW</td><td class="num">246 mW</td><td class="num">340 mW</td></tr>
+        </tbody>
+        <caption>* Py-DiSMech crawls the 75-layer design unevenly (75–128 mm/s from cycle to cycle) where SOFA and PyElastica are steady; not a time-step effect; cause not found.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>4 · Limitations</h2>
+    <ul class="txt">
+      <li><b>No measurements yet.</b> Most material, friction and electrical values are design choices or typical literature values (Appendix A). The agreement between simulators shows the models are consistent with each other, not that they match a real robot.</li>
+      <li><b>Film thickness.</b> 10 µm layers are thinner than the off-the-shelf ELASTOSIL Film 2030 (20 µm and up<sup><a href="#ref-22">22</a></sup>), so they need cast film, or the design must be reworked for 20 µm layers.</li>
+      <li><b>Breakdown strength.</b> The model assumes 120 V/µm at 1 cm²; the film datasheet states 80–100 V/µm<sup><a href="#ref-22">22</a></sup>. The 45 V/µm operating field is still about half the datasheet value.</li>
+      <li><b>Borderline designs.</b> The slow and low-grip designs differ between simulators (Section 3.1), and Py-DiSMech runs the 75-layer design unevenly.</li>
+      <li><b>Terrain.</b> Rocks and slopes with obstacles are only modelled in SOFA.</li>
+      <li><b>Camera.</b> The head still swings about ±50° at full speed.</li>
+    </ul>
+  </section>
+
+  <section id="next">
+    <h2>5 · Proposed next steps</h2>
+    <ol class="txt">
+      <li>Build a 100 mm two-module test piece (silicone body, films, electrodes, belly).</li>
+      <li>Measure the two values that decide the design: <b>strip bending</b> (curvature at three voltages, floated on water) and <b>belly friction</b> (drag tests forward, backward and sideways on the target floor). Bench procedures are in <code>sofa_snake/ident/README.md</code>.</li>
+      <li>Fit the measurements and rerun all three simulators with them. Choose 60 layers if the strips reach ≥ 90 % of the design force, otherwise 75 layers.</li>
+      <li>Build the full robot and film a 40 s straight run and a turn. Expected: ≈125 mm/s (≈132 mm/s for 75 layers) and a 0.45 m turning radius.</li>
+      <li>Add a camera gimbal or software image stabilisation.</li>
+    </ol>
+  </section>
+
+  <section id="params">
+    <h2>Appendix A · Where the parameter values come from</h2>
+    <div class="legend"><span class="chip c-des">Design</span> chosen; the robot is built to it <span class="chip c-ds">Source</span> taken from or checked against the cited datasheet or paper <span class="chip c-est">Estimate</span> typical value, to be measured</div>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th>Parameter</th><th>Value</th><th>Kind</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Body</td></tr>
+          <tr><td>Silicone stiffness E<sub>s</sub></td><td class="val">50 kPa</td><td><span class="chip c-est">Estimate</span></td><td>Soft platinum silicone; Ecoflex 00-30/00-50 list a 100 % modulus of 10–12 psi (69–83 kPa)<sup><a href="#ref-21">21</a></sup>. Speed sensitivity ≤ 2 %.</td></tr>
+          <tr><td>Density</td><td class="val">1100 kg/m³</td><td><span class="chip c-ds">Source</span></td><td>Ecoflex specific gravity 1.04–1.07<sup><a href="#ref-21">21</a></sup>.</td></tr>
+          <tr><td>Silicone damping</td><td class="val">r<sub>k</sub> 0.024 s</td><td><span class="chip c-est">Estimate</span></td><td>Loss tangent ≈ 0.15 at 1 Hz, typical of soft silicone. Sensitivity ≤ 2 %.</td></tr>
+          <tr><td>Poisson ratio (FEM)</td><td class="val">0.45</td><td><span class="chip c-des">Numerical</span></td><td>Avoids volumetric locking of linear hexahedra; offset by a calibrated mesh factor.</td></tr>
+          <tr class="grp"><td colspan="4">Strips</td></tr>
+          <tr><td>Layers</td><td class="val">60 × 10 µm</td><td><span class="chip c-des">Design</span></td><td>See Limitations on film thickness.</td></tr>
+          <tr><td>Operating field</td><td class="val">45 V/µm (450 V)</td><td><span class="chip c-ds">Source</span></td><td>About half the 80–100 V/µm breakdown strength of ELASTOSIL Film 2030<sup><a href="#ref-22">22</a></sup>.</td></tr>
+          <tr><td>Pressure law</td><td class="val">p = εE²</td><td><span class="chip c-ds">Source</span></td><td>Pelrine et al.<sup><a href="#ref-9">9</a></sup>; true-field stretch factor.</td></tr>
+          <tr><td>Strip force relative to that law</td><td class="val">1.0</td><td><span class="chip c-est">Measure first</span></td><td>Dominant uncertainty (Section 3.2).</td></tr>
+          <tr><td>Relative permittivity</td><td class="val">3.0</td><td><span class="chip c-est">Estimate</span></td><td>Typical of silicone films; not given on the datasheet.</td></tr>
+          <tr><td>Film stiffness E<sub>a</sub></td><td class="val">500 kPa</td><td><span class="chip c-est">Estimate</span></td><td>Typical silicone film.</td></tr>
+          <tr><td>Pull-in limit</td><td class="val">54 V/µm (free film)</td><td><span class="chip c-ds">Source</span></td><td>Neo-Hookean stability analysis, Zhao &amp; Suo<sup><a href="#ref-10">10</a></sup>.</td></tr>
+          <tr><td>Breakdown and ageing</td><td class="val">120 V/µm at 1 cm², Weibull m 12; ~100 h at 45 V/µm</td><td><span class="chip c-est">Estimate</span></td><td>Model form after Taine et al.<sup><a href="#ref-12">12</a></sup>; values assumed (above the datasheet).</td></tr>
+          <tr><td>Self-clearing</td><td class="val">5 % area per event</td><td><span class="chip c-est">Estimate</span></td><td>Behaviour as reported in ref.<sup><a href="#ref-13">13</a></sup>.</td></tr>
+          <tr><td>Lag and creep</td><td class="val">80 ms; +10 % over 10 s</td><td><span class="chip c-est">Estimate</span></td><td>Viscoelastic DEA behaviour<sup><a href="#ref-11">11</a></sup>.</td></tr>
+          <tr class="grp"><td colspan="4">Electronics</td></tr>
+          <tr><td>Driver</td><td class="val">0.2 mA per strip, 0.5 W, 500 V</td><td><span class="chip c-des">Design</span></td><td>Generic small HV converter and switch boards; no part chosen yet.</td></tr>
+          <tr><td>Film leakage</td><td class="val">10¹² Ω·m</td><td><span class="chip c-est">Estimate</span></td><td>Typical silicone volume resistivity.</td></tr>
+          <tr><td>Component masses</td><td class="val">see Section 1</td><td><span class="chip c-est">Estimate</span></td><td>Typical small parts.</td></tr>
+          <tr class="grp"><td colspan="4">Belly, floor, gait</td></tr>
+          <tr><td>Belly friction</td><td class="val">μ<sub>f</sub> 0.01; ×5 back; ×15 side</td><td><span class="chip c-est">Measure first</span></td><td>Engineered-belly target; snakes are anisotropic but much less so<sup><a href="#ref-14">14</a>,<a href="#ref-15">15</a></sup>; engineered skins<sup><a href="#ref-18">18</a></sup>.</td></tr>
+          <tr><td>Stick-slip law</td><td class="val">bristle, z₀ 0.5 mm</td><td><span class="chip c-ds">Source</span></td><td>Haessig &amp; Friedland<sup><a href="#ref-16">16</a></sup>, LuGre<sup><a href="#ref-17">17</a></sup>; z₀ assumed (≤ 2 %).</td></tr>
+          <tr><td>Floor</td><td class="val">0.2 mm bumps</td><td><span class="chip c-des">Assumed</span></td><td>Mildly uneven indoor floor.</td></tr>
+          <tr><td>Gait</td><td class="val">12 1/m, 600 mm, 0.30 Hz</td><td><span class="chip c-des">Design</span></td><td>Serpenoid<sup><a href="#ref-19">19</a></sup>; tuned in simulation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2>Appendix B · Design history (SOFA)</h2>
+    <p class="note">Earlier design rounds, with an older smooth friction law, so their speeds read higher than the current results.</p>
+    <div class="figs">
+      <figure>
+        <img src="img/sofa_findings.png" alt="Six panels on the original Rev C snake in SOFA." loading="lazy" width="2100" height="1176">
+        <figcaption><b>B1. Rev C, the original design.</b> Friction locks the body, stronger strips roll it over, the 1 Hz gait outruns the body; a low-friction configuration that crawls.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/design_study.png" alt="Bar chart and scatter plot of the SOFA design study." loading="lazy" width="1690" height="598">
+        <figcaption><b>B2. What makes it crawl.</b> Strip strength against belly friction; a single “lock ratio” separates designs that crawl from designs that stall. Led to Rev D.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/realism.png" alt="Realism study of Rev C and Rev D." loading="lazy" width="1820" height="962">
+        <figcaption><b>B3. Realism.</b> Real films, driver limits, floor bumps and tether drag, one at a time.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/full_model.png" alt="Rev D in the full SOFA model, one realism item at a time." loading="lazy" width="1495" height="1430">
+        <figcaption><b>B4. Full model.</b> Film as its own layer, mesh, rocks and slopes, electronics and breakdown, on-board parts.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/sensitivity.png" alt="Sensitivity of Rev D distance to unmeasured parameters." loading="lazy" width="1300" height="988">
+        <figcaption><b>B5. Rev D sensitivity.</b> Film modulus, strip force and sideways grip mattered most.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/reve.png" alt="Rev E design runs in SOFA." loading="lazy" width="1495" height="1274">
+        <figcaption><b>B6. Rev E design study.</b> Gait and strip count for the extra weight, placement of the electronics, camera head hold.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>Appendix C · Reproducing the results</h2>
+    <p>The project folder (<code>SofaSnake_share.zip</code>, about 120 MB) contains all code, results and these figures. Requirements: Windows 10 or 11, internet, about 6 GB of disk, administrator rights. Steps are also in <code>START_HERE.txt</code>.</p>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th>Step</th><th>Double-click in <code>windows\</code></th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">Once (30–40 min, mostly waiting)</td></tr>
+          <tr><td>1</td><td class="val">w0_install_wsl.bat</td><td>Installs WSL with Ubuntu 24.04; restart, then choose an Ubuntu user name and password.</td></tr>
+          <tr><td>2</td><td class="val">w1_wsl_setup.bat</td><td>Installs SOFA v24.06 and Python (~10 min).</td></tr>
+          <tr><td>3</td><td class="val">w13_wsl_setup_rod_sims.bat</td><td>Installs PyElastica and Py-DiSMech (~5 min).</td></tr>
+          <tr class="grp"><td colspan="3">Then</td></tr>
+          <tr><td><span class="dot" style="background:var(--sofa)"></span> SOFA</td><td class="val">w12_wsl_open_sofa_reve.bat</td><td>Rev E in the SOFA window; press Animate.</td></tr>
+          <tr><td><span class="dot" style="background:var(--pyel)"></span> PyElastica</td><td class="val">w14_wsl_run_pyelastica.bat</td><td>12 s run (2–3 min), then the 3-D animation.</td></tr>
+          <tr><td><span class="dot" style="background:var(--dism)"></span> Py-DiSMech</td><td class="val">w15_wsl_run_dismech.bat</td><td>The same in Py-DiSMech.</td></tr>
+          <tr><td>All three</td><td class="val">w16_wsl_compare_simulators.bat</td><td>Every design in all three (~15 min).</td></tr>
+          <tr><td>Check</td><td class="val">w18_wsl_run_checks.bat</td><td>Health checks, PASS / FAIL.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Detailed write-ups in the folder: <code>IMPROVED.md</code> (all improvement rounds and numbers), <code>sofa_snake/design/REV_E.md</code>, <code>FULL_MODEL.md</code>, <code>REALISM.md</code>, <code>DESIGN_STUDY.md</code>, <code>rodsim/README.md</code>.</p>
+  </section>
+
+  <section id="build">
+    <h2>Appendix D · How each simulator builds the robot</h2>
+    <p>All three read the same parameter file (<code>sofa_snake/params.py</code>, preset <code>reve</code>), call the same friction function (<code>sofa_snake/friction.py</code>) and run the same controller logic. What differs is how the body is represented and how the strips act on it.</p>
+    <div class="tbl">
+      <table class="wide">
+        <thead><tr><th style="width:17%"></th><th style="width:28%"><span class="dot" style="background:var(--sofa)"></span> SOFA</th><th style="width:28%"><span class="dot" style="background:var(--pyel)"></span> PyElastica</th><th style="width:27%"><span class="dot" style="background:var(--dism)"></span> Py-DiSMech</th></tr></thead>
+        <tbody>
+          <tr><td><b>Body</b></td><td>3-D solid: grid of 121 × 3 × 3 nodes (5 mm along the body), linear hexahedra, corotational (large rotations)</td><td>One Cosserat rod, 60 elements of 10 mm: stretches, shears, bends, twists</td><td>One discrete elastic rod, 60 elements of 10 mm: stretches, bends, twists; no shear</td></tr>
+          <tr><td><b>Silicone stiffness</b></td><td>E = 50 kPa × 0.477 = 23.9 kPa in the coarse mesh (the factor is calibrated so the mesh bends like the beam it represents), ν = 0.45</td><td colspan="2">Section stiffnesses from beam formulas: sideways EI 6.85 × 10⁻⁵ N·m², vertical EI 2.82 × 10⁻⁴ N·m², twist GJ 6.9 × 10⁻⁶ N·m², axial EA 13.2 N (shear GA 1.24 N in PyElastica only)</td></tr>
+          <tr><td><b>Films</b></td><td>Their own layer of hexahedra (E 500 kPa) on each side face, sharing nodes with the body</td><td colspan="2">Included in the section stiffness: the two 0.6 mm films, 2.55 mm from the centre line, give 91 % of the sideways bending stiffness</td></tr>
+          <tr><td><b>How the strips push</b></td><td>Maxwell stress εE² applied inside the electroded film elements; the field uses each element’s own stretch</td><td colspan="2">Rest curvature κ₀ = M/EI, with M = εE² × film section (16 mm × 0.6 mm) × lever arm 2.55 mm × (1 + κd)². At 450 V, M ≈ 1.3 mN·m per strip: free curvature ≈ 19 1/m (command 12 1/m)</td></tr>
+          <tr><td><b>Strip electrics</b></td><td colspan="3">Identical in all three: capacitor + leakage, 0.2 mA switch, 0.5 W converter limit, pull-in, Weibull breakdown and ageing, self-clearing, 80 ms lag, creep</td></tr>
+          <tr><td><b>Payload</b></td><td>Masses added to the nodes under each part; rigid boards as a stiff spring truss (3 × 10⁴ N/m) on the top face</td><td colspan="2">Masses added to the rod nodes; under a rigid board, stiffness × 25 sideways, × 4 vertical, × 4 twist</td></tr>
+          <tr><td><b>Floor and load</b></td><td>Penalty contact, 20 N/m per bottom node; rocks and slopes through SOFA’s contact</td><td>Py-DiSMech’s smooth floor formula (500 N/m, starts 2 mm above) with critical damping</td><td>Py-DiSMech’s own floor contact (same formula)</td></tr>
+          <tr><td><b>Belly friction</b></td><td colspan="3">The same stick-slip function: μ forward 0.01, backward 0.05, sideways 0.15, scale deflection 0.5 mm, loaded by the floor force at each node (with its Jacobian in Py-DiSMech)</td></tr>
+          <tr><td><b>Damping</b></td><td>Rayleigh stiffness damping, r<sub>k</sub> = 0.024 s</td><td>Kelvin–Voigt on bending and on shear/stretch, r<sub>k</sub> = 0.024 s, implicit</td><td>Kelvin–Voigt on bending, r<sub>k</sub> = 0.024 s, with its Jacobian</td></tr>
+          <tr><td><b>Time stepping</b></td><td>Implicit Euler, sparse direct solver, 2 ms</td><td>Explicit Position Verlet, 50 µs</td><td>Implicit Euler, Newton, 2 ms (halved automatically if Newton struggles)</td></tr>
+          <tr><td><b>Controller</b></td><td colspan="3">Identical: serpenoid reference, PI at 200 Hz (K<sub>p</sub> 4.03, K<sub>i</sub> 50.6) with anti-windup, curvature measured per 50 mm module, IMU head hold (−4, rate −1)</td></tr>
+          <tr><td><b>Cannot do</b></td><td>Fast sweeps</td><td>Cross-section deformation, rolling onto its side, rocks</td><td>Shear; also cross-section deformation, rolling, rocks</td></tr>
+          <tr><td><b>Computer time</b></td><td>201 s per 12 s</td><td>100 s per 12 s</td><td>96 s per 12 s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>How the models are put together</h3>
+    <ol class="txt">
+      <li><b>One parameter set.</b> <code>params.py</code> holds every value in Appendix A; presets (<code>reve</code>, <code>reve_steady</code>, <code>reve75</code>, …) change only what differs.</li>
+      <li><b>SOFA.</b> <code>snake_scene.py</code> builds the mesh (<code>mesh_build.py</code>), adds the FEM body and film layer, per-node masses, floor contact and the rigid-board truss, then attaches <code>snake_controller.py</code>, which runs the gait, PI loop, strip electrics and friction every step.</li>
+      <li><b>Rod models.</b> <code>rodsim/common.py</code> turns the same parameters into section stiffnesses, node masses and the strip moment, and holds the shared controller and electrics. <code>elastica_snake.py</code> and <code>dismech_snake.py</code> build the rod in each library and attach floor, friction, damping and the strip actuation.</li>
+      <li><b>Comparison.</b> <code>rodsim/compare.py</code> runs the same named designs in both rod models next to the matching SOFA runs, all measured the same way (speed after the first gait cycle).</li>
+    </ol>
+  </section>
+
+  <section id="refs">
+    <h2>References</h2>
+    <ol class="refs">
+      <li id="ref-1">Faure F. et al. (2012). SOFA: a multi-model framework for interactive physical simulation. <a href="https://www.lirmm.fr/~gilles/papers/faure_springer12.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref-2">SOFA framework, v24.06. <a href="https://www.sofa-framework.org/download/" target="_blank" rel="noopener">sofa-framework.org</a> · <a href="https://www.github.com/sofa-framework/sofa/releases" target="_blank" rel="noopener">GitHub</a> · <a href="https://sofapython3.readthedocs.io/en/latest/content/Installation.html" target="_blank" rel="noopener">SofaPython3</a></li>
+      <li id="ref-3">PyElastica 1.0.0. <a href="https://pyelastica.readthedocs.io/en/latest/index.html" target="_blank" rel="noopener">Documentation</a> · <a href="https://www.github.com/GazzolaLab/PyElastica/releases" target="_blank" rel="noopener">GitHub</a> · <a href="https://pypi.org/project/pyelastica" target="_blank" rel="noopener">PyPI</a></li>
+      <li id="ref-4">Gazzola M. et al. (2018). Forward and inverse problems in the mechanics of soft filaments. <i>Royal Society Open Science</i>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6030325" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-5">Py-DiSMech (dismech-python). <a href="https://github.com/structuresComp/dismech-python" target="_blank" rel="noopener">GitHub</a> · <a href="https://arxiv.org/pdf/2512.09911.pdf" target="_blank" rel="noopener">arXiv 2512.09911</a></li>
+      <li id="ref-6">Bergou M., Wardetzky M., Robinson S., Audoly B., Grinspun E. (2008). Discrete elastic rods. <i>ACM SIGGRAPH</i>. <a href="https://www.cs.columbia.edu/cg/rods/index.html" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-7">Choi A. et al. DisMech: a discrete differential geometry-based physical simulator for soft robots and structures. <a href="https://arxiv.org/abs/2311.18126" target="_blank" rel="noopener">arXiv 2311.18126</a></li>
+      <li id="ref-8">Liu X., Onal C., Fu J. (2023). Reinforcement learning of CPG-regulated locomotion controller for a soft snake robot. <i>IEEE Transactions on Robotics</i>. <a href="https://arxiv.org/abs/2207.04899v2" target="_blank" rel="noopener">arXiv</a></li>
+      <li id="ref-9">Pelrine R., Kornbluh R., Pei Q., Joseph J. (2000). High-speed electrically actuated elastomers with strain greater than 100 %. <i>Science</i> 287, 836. <a href="https://softroboticstoolkit.com/publications/high-speed-electrically-actuated-elastomers-strain-greater-100" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-10">Zhao X., Suo Z. (2007). Method to analyze electromechanical stability of dielectric elastomers. <i>Applied Physics Letters</i> 91, 061921. <a href="https://suo.seas.harvard.edu/publications/method-analyze-electromechanical-stability-dielectric-elastomers" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-11">Plante J.-S., Dubowsky S. (2006). Large-scale failure modes of dielectric elastomer actuators. <i>International Journal of Solids and Structures</i>. <a href="https://scilit.net/publications/b069e7aef2082903804ec0208a0e1788" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-12">Taine E. et al. (2023). Size effect and electrical ageing of PDMS dielectric elastomer with competing failure modes. <i>Smart Materials and Structures</i> 32, 105021. <a href="https://eprints.soton.ac.uk/484747/2/Taine_2023_Smart_Mater._Struct._32_105021.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref-13">Effects of thinner compliant electrodes on self-clearability of dielectric elastomer actuators (2020). <i>Actuators</i> 9(4), 121. <a href="https://www2.mdpi.com/2076-0825/9/4/121" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-14">Hu D. L., Nirody J., Scott T., Shelley M. J. (2009). The mechanics of slithering locomotion. <i>PNAS</i>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2700932" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-15">Marvi H., Hu D. L. (2012). Friction enhancement in concertina locomotion of snakes. <i>Journal of the Royal Society Interface</i>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3479897" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-16">Haessig D. A., Friedland B. (1991). On the modeling and simulation of friction. <i>Journal of Dynamic Systems, Measurement, and Control</i>. <a href="https://researchwith.njit.edu/en/publications/on-the-modeling-and-simulation-of-friction/" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-17">Canudas de Wit C., Olsson H., Åström K. J., Lischinsky P. (1995). A new model for control of systems with friction. <i>IEEE Transactions on Automatic Control</i>. <a href="https://ieeexplore.ieee.org/document/376053" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-18">Rafsanjani A. et al. (2018). Kirigami skins make a simple soft actuator crawl. <i>Science Robotics</i>. <a href="https://cris.huji.ac.il/en/publications/kirigami-skins-make-a-simple-soft-actuator-crawl/" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-19">Saito M., Fukaya M., Iwasaki T. (2002). Serpentine locomotion with robotic snakes. <i>IEEE Control Systems Magazine</i>. <a href="https://scilit.net/publications/fd846e2b329dd0cc5a7217f80847ecf3" target="_blank" rel="noopener">Link</a></li>
+      <li id="ref-20">Onal C. D., Rus D. (2013). Autonomous undulatory serpentine locomotion utilizing body dynamics of a fluidic soft robot. <i>Bioinspiration &amp; Biomimetics</i>. <a href="https://softrobotics.wpi.edu/papers/2013-Onal-BioinspirationBiomimetics.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref-21">Smooth-On. Ecoflex series technical bulletin (100 % modulus, specific gravity). <a href="https://www.smooth-on.com/tb/files/ECOFLEX_SERIES_TB.pdf" target="_blank" rel="noopener">PDF</a></li>
+      <li id="ref-22">Wacker Chemie. ELASTOSIL Film 2030 technical data sheet. <a href="https://wacker.com/h/en-gb/medias/ELASTOSIL-Film-2030-en-2024.07.31.pdf" target="_blank" rel="noopener">PDF</a></li>
+    </ol>
+  </section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "name": "fiber_all",
+ "T": 16.0,
+ "travel_mm": 1105.4702447359584,
+ "dx_mm": 1105.3417894149243,
+ "advance_mm_cycle": 409.4036284400922,
+ "amp": 9.38149485305147,
+ "cmd": 8.897543365188323,
+ "roll_deg": 3.691010401457231,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.06888704296339013,
+ "power_mW": 84.41790069507596,
+ "mass_g": 51.476,
+ "wall_s": 235.58285689353943,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "I_drive": 0.0002,
+  "P_max": 0.5,
+  "rho_leak": 1000000000000.0,
+  "creep_beta": 0.1,
+  "creep_tau": 10.0,
+  "breakdown": true,
+  "self_clearing": true,
+  "payload": "((0.0, 0.05, 0.0045, 'HV converter 500 V 0.5 W'), (0.05, 0.1, 0.002, '24 HV switches + MCU'), (0.55, 0.6, 0.003, '1S LiPo 100 mAh'))",
+  "rough_amp": 0.0002,
+  "tether_N": 0.0
+ }
+}

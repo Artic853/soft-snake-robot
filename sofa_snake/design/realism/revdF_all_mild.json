@@ -1,0 +1,26 @@
+{
+ "name": "revdF_all_mild",
+ "travel_mm": 338.15705642649755,
+ "dx_mm": 338.0261011849736,
+ "advance_mm_cycle": 101.69834056120692,
+ "amp": 7.526785278086441,
+ "cmd": 8.897543365188323,
+ "roll_deg": 5.824914753367097,
+ "failed": 0,
+ "power_mW": 65.87891635791709,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 79.8134994506836,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "film_span": "continuous",
+  "I_drive": 0.0002,
+  "rough_amp": 0.0002,
+  "tether_N": 0.001
+ },
+ "n_pegs": 0
+}

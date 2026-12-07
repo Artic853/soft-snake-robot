@@ -1,0 +1,23 @@
+Option 2: run the open-source SOFA (Linux build) inside WSL, so Windows Smart App Control can stay on.
+
+ONE-TIME, about 10 minutes plus a restart:
+
+1. Right-click the Start button > Terminal (Admin)   (or Windows PowerShell (Admin)).
+2. Type:   wsl --install -d Ubuntu-24.04      and press Enter.
+3. Restart the computer when it says so.
+4. After the restart an Ubuntu window opens by itself (if not, open Ubuntu from the Start menu).
+   Choose a user name and a password. Remember the password: setup asks for it once.
+5. Double-click  w1_wsl_setup.bat  in this folder. It installs SOFA v24.06 for Linux,
+   Python 3.10, PyTorch and Gymnasium inside Ubuntu (about 10 minutes, ~3 GB).
+
+THEN, any time:
+  w2_wsl_open_sofa.bat        SOFA window: the snake on the floor where it crawls. Press Animate.
+  w3_wsl_open_sofa_revc.bat   SOFA window: Rev C exactly as designed (it does not crawl).
+  w4_wsl_hrl_gui.bat [task]   SOFA window: four-layer controller (CPG + PI + ILOS brain).
+                              tasks: goal_left, goal_right, band_L4, band_L2
+  w5_wsl_ilos.bat [task]      same without a window; saves sofa_snake\hrl\results\ilos_<task>.png
+  w6_wsl_train.bat [workers] [hours] [name]   trains the PPOC brain (e.g. 6 12 ppoc)
+  w7_wsl_evaluate.bat [name] [task]           runs a trained brain on a task
+
+The SOFA window appears on your Windows desktop (WSLg). Results are written into this
+SofaSnake folder, so you can open them from Windows.

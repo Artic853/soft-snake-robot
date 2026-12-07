@@ -1,0 +1,26 @@
+{
+ "name": "revd_real_scaled_cont",
+ "travel_mm": 563.3693365582885,
+ "dx_mm": 563.357877221178,
+ "advance_mm_cycle": 201.52504852855498,
+ "amp": 8.19023837718412,
+ "cmd": 8.897543365188323,
+ "roll_deg": 3.2781990854258725,
+ "failed": 0,
+ "power_mW": 60.99816454222304,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 101.09370374679565,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "Kp": 1.0,
+  "Ki": 10.0,
+  "Kaw": 50.0,
+  "film_span": "continuous"
+ },
+ "n_pegs": 0
+}

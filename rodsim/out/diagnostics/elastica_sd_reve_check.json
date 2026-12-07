@@ -1,0 +1,22 @@
+{
+ "name": "sd_reve_check",
+ "sim": "PyElastica",
+ "T": 12.000000000117476,
+ "dx_mm": 1056.18149814345,
+ "speed_mm_s": 117.15041719374555,
+ "amp": 9.176756335998965,
+ "cmd": 11.86339115358443,
+ "mass_g": 80.592,
+ "power_mW": 188.41556204472428,
+ "wall_s": 90.08711218833923,
+ "head_sway_deg": 47.48168638598284,
+ "turn_rate_deg_s": 0.023996684866026227,
+ "path_speed_mm_s": 118.04249164471842,
+ "turn_radius_mm": 281844.62196384365,
+ "failed": 0,
+ "bd_events": 0,
+ "n_el": 60,
+ "dt": 5e-05,
+ "friction": "own",
+ "floor": "dismech"
+}

@@ -1,0 +1,30 @@
+{
+ "name": "weakfilm_sc",
+ "T": 16.0,
+ "travel_mm": 1288.9393130790675,
+ "dx_mm": 1288.4845761210938,
+ "advance_mm_cycle": 456.8609520290129,
+ "amp": 9.227067290211393,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6345335484146457,
+ "failed": 0,
+ "bd_events": 6,
+ "bd_per_hour": 0.05831307096484059,
+ "power_mW": 82.44993789109148,
+ "mass_g": 41.976,
+ "wall_s": 224.04334568977356,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "I_drive": 0.0002,
+  "P_max": 0.5,
+  "rho_leak": 1000000000000.0,
+  "creep_beta": 0.1,
+  "creep_tau": 10.0,
+  "breakdown": true,
+  "E_bd0": 95000000.0,
+  "weibull_m": 10.0,
+  "self_clearing": true
+ }
+}

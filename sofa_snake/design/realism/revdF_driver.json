@@ -1,0 +1,24 @@
+{
+ "name": "revdF_driver",
+ "travel_mm": 780.4442633732934,
+ "dx_mm": 780.4427716311844,
+ "advance_mm_cycle": 284.7682347478337,
+ "amp": 8.597917502341364,
+ "cmd": 8.897543365188323,
+ "roll_deg": 3.2872849508357405,
+ "failed": 0,
+ "power_mW": 64.09222698056483,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 79.16480922698975,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "film_span": "continuous",
+  "I_drive": 0.0002
+ },
+ "n_pegs": 0
+}

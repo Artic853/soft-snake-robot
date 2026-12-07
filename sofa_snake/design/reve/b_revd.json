@@ -1,0 +1,25 @@
+{
+ "name": "b_revd",
+ "T": 12.0,
+ "travel_mm": 491.8617208605809,
+ "dx_mm": 491.36158588035903,
+ "advance_mm_cycle": 274.7163101187199,
+ "amp": 8.591480935197556,
+ "cmd": 8.897543365188323,
+ "roll_deg": 3.6286440214641082,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.08182306474399091,
+ "power_mW": 89.2305446488646,
+ "mass_g": 51.476,
+ "head_sway_deg": 50.5722036495388,
+ "wall_s": 176.44189834594727,
+ "config": {
+  "preset": "revd_full",
+  "rocks": "()",
+  "friction_model": "bristle"
+ },
+ "speed_mm_s": 58.24566355040881,
+ "freq": 0.25,
+ "speed_mm_s_t4": 58.24566355040881
+}

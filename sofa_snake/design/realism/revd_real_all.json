@@ -1,0 +1,28 @@
+{
+ "name": "revd_real_all",
+ "travel_mm": 26.39640255737938,
+ "dx_mm": 26.376879589811274,
+ "advance_mm_cycle": 4.555750242662572,
+ "amp": 4.77310963470974,
+ "cmd": 8.897543365188323,
+ "roll_deg": 9.589661141152371,
+ "failed": 0,
+ "power_mW": 61.347774146119455,
+ "mass_g": 40.7088,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 82.13480114936829,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "Kp": 1.0,
+  "Ki": 10.0,
+  "Kaw": 50.0,
+  "I_drive": 0.0002,
+  "rough_amp": 0.0005,
+  "tether_N": 0.002
+ },
+ "n_pegs": 0
+}

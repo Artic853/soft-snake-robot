@@ -1,0 +1,51 @@
+SOFT SNAKE ROBOT - THREE SIMULATORS (SOFA, PyElastica, Py-DiSMech)
+====================================================================
+
+THE REPORT
+  REPORT\Soft_Snake_Simulation_Study.pdf   (or the .html next to it, with animations)
+  README.md gives a one-page overview and the folder layout.
+
+WHAT YOU NEED
+  - A Windows 10 or 11 PC with internet, about 6 GB free disk space,
+    and permission to install software (administrator).
+  - Everything is free and open source. The setup downloads it for you.
+
+ONE-TIME SETUP (about 30-40 minutes, mostly waiting)
+  1. Unzip this folder anywhere, for example to Documents\SofaSnake.
+  2. Open the "windows" folder inside it.
+  3. Double-click  w0_install_wsl.bat  and click Yes when Windows asks.
+     It installs WSL (Linux inside Windows) with Ubuntu 24.04.
+     Restart the computer when it asks.
+  4. After the restart an Ubuntu window opens by itself (if not, open
+     "Ubuntu" from the Start menu). Choose a user name and a password.
+     Remember the password: the next step asks for it once.
+  5. Double-click  w1_wsl_setup.bat   (installs SOFA v24.06, ~10 min).
+  6. Double-click  w13_wsl_setup_rod_sims.bat   (installs PyElastica and
+     Py-DiSMech, ~5 min).
+
+OPEN THE SIMULATIONS (any time after setup, from the "windows" folder)
+  w12_wsl_open_sofa_reve.bat     SOFA: the 3-D snake in a window.
+                                 Press the "Animate" button to start it.
+                                 Scroll to zoom, drag to rotate.
+  w14_wsl_run_pyelastica.bat     PyElastica: runs the snake for 12 s
+                                 (2-3 min), then opens a 3-D animation.
+  w15_wsl_run_dismech.bat        Py-DiSMech: the same in the third simulator.
+  w16_wsl_compare_simulators.bat all designs in all three (about 15 min).
+  w18_wsl_run_checks.bat         quick test that everything works (PASS/FAIL).
+
+JUST WANT TO LOOK?
+  No setup needed for these:
+  - rodsim\out\elastica_reve_3d.gif and rodsim\out\dismech_reve_3d.gif
+    (3-D animations, open in any browser or photo viewer)
+  - rodsim\round2.png, rodsim\three_simulators.png and the .png files in
+    sofa_snake\design\ (graphs)
+  - IMPROVED.md and sofa_snake\design\REV_E.md (results and design),
+    readable in any text editor or on GitHub.
+
+IF SOMETHING GOES WRONG
+  - "wsl is not recognized" or virtualization errors: virtualization must be
+    enabled in the PC's BIOS/UEFI settings (search "enable virtualization"
+    plus your PC's brand).
+  - The SOFA window does not appear: Windows 11 or an up-to-date Windows 10
+    is needed for Linux windows (WSLg). Run "wsl --update" in a terminal.
+  - More detail: windows\README.txt and windows\w0_install_wsl.txt.

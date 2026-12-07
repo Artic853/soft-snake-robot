@@ -1,0 +1,20 @@
+{
+ "name": "film_fiber",
+ "T": 16.0,
+ "travel_mm": 1310.074771127287,
+ "dx_mm": 1307.2131705863355,
+ "advance_mm_cycle": 448.3351357001351,
+ "amp": 9.291804644049895,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.6408810188427094,
+ "failed": 0,
+ "bd_events": 0,
+ "power_mW": 77.70613804033833,
+ "mass_g": 41.976,
+ "wall_s": 208.74643874168396,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false
+ }
+}

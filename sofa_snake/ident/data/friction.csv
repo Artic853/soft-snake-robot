@@ -1,0 +1,2 @@
+# direction = forward | backward | sideways; normal_N = weight + added load
+direction,normal_N,force_N

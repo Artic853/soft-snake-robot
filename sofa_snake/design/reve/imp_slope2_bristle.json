@@ -1,0 +1,27 @@
+{
+ "name": "imp_slope2_bristle",
+ "T": 12.0,
+ "travel_mm": 38.14481971176203,
+ "dx_mm": -38.12398132485456,
+ "advance_mm_cycle": -10.2054239961998,
+ "amp": 6.789208127344429,
+ "cmd": 10.874775224119062,
+ "roll_deg": 4.688842927298389,
+ "failed": 0,
+ "bd_events": 1,
+ "bd_per_hour": 0.09724623123771488,
+ "power_mW": 194.58566769668687,
+ "mass_g": 80.592,
+ "head_sway_deg": 32.217957551055996,
+ "wall_s": 143.93459939956665,
+ "config": {
+  "preset": "reve",
+  "slope_deg": 2.0,
+  "mu_b_ratio": 5.0,
+  "friction_model": "bristle",
+  "dt": 0.004
+ },
+ "speed_mm_s": -3.0547008895997227,
+ "freq": 0.3,
+ "speed_mm_s_t4": -3.138063981837645
+}

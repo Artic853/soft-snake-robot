@@ -1,0 +1,2 @@
+# phase = charge (driver on, from 0 V) | decay (driver disconnected, open circuit)
+phase,t_s,volts

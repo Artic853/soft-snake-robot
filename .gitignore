@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+# Raw simulation time series (large; every run script regenerates them)
+*.npz
+# Logs
+*.log

@@ -1,0 +1,22 @@
+{
+ "name": "eta_lo",
+ "T": 12.0,
+ "travel_mm": 164.3696264031392,
+ "dx_mm": 163.99440077923933,
+ "advance_mm_cycle": 70.32284935987563,
+ "amp": 12.40871514680816,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.5987521036167889,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 288.7855631665543,
+ "mass_g": 41.976,
+ "wall_s": 171.7825951576233,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "eta": 6.0
+ }
+}

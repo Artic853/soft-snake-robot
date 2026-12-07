@@ -1,0 +1,24 @@
+{
+ "name": "revc_demo_layered_all",
+ "travel_mm": 17.547441389850032,
+ "dx_mm": 16.56126644464767,
+ "advance_mm_cycle": 1.298610004073793,
+ "amp": 4.377216083587861,
+ "cmd": 8.897543365188323,
+ "roll_deg": 7.576953922446861,
+ "failed": 0,
+ "power_mW": 16.00611253803698,
+ "mass_g": 36.9072,
+ "EI": 1.090425e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 81.82519507408142,
+ "config": {
+  "mu_f": 0.003,
+  "eta": 10.0,
+  "laminate": "layered",
+  "I_drive": 0.0002,
+  "rough_amp": 0.0005,
+  "tether_N": 0.002
+ },
+ "n_pegs": 0
+}

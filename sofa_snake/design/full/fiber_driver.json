@@ -1,0 +1,26 @@
+{
+ "name": "fiber_driver",
+ "T": 16.0,
+ "travel_mm": 1308.7664970240273,
+ "dx_mm": 1308.7096283195126,
+ "advance_mm_cycle": 458.6443109537615,
+ "amp": 9.25185888581842,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.650850395767085,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 82.21629631794654,
+ "mass_g": 41.976,
+ "wall_s": 317.05681109428406,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "I_drive": 0.0002,
+  "P_max": 0.5,
+  "rho_leak": 1000000000000.0,
+  "creep_beta": 0.1,
+  "creep_tau": 10.0
+ }
+}

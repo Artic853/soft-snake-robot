@@ -1,0 +1,22 @@
+{
+ "name": "x_rigid_nosd",
+ "sim": "PyElastica",
+ "T": 12.000000000117476,
+ "dx_mm": 587.9178989160661,
+ "speed_mm_s": 57.21462822570815,
+ "amp": 12.586550130779024,
+ "cmd": 10.874775224119062,
+ "mass_g": 80.592,
+ "power_mW": 465.2589162783075,
+ "wall_s": 50.33933663368225,
+ "head_sway_deg": 82.87430128883834,
+ "turn_rate_deg_s": 1.9137543663846188,
+ "path_speed_mm_s": 71.6840548554118,
+ "turn_radius_mm": 2146.1447057902756,
+ "failed": 0,
+ "bd_events": 0,
+ "n_el": 60,
+ "dt": 5e-05,
+ "friction": "own",
+ "floor": "dismech"
+}

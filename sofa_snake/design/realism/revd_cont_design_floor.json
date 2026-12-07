@@ -1,0 +1,27 @@
+{
+ "name": "revd_cont_design_floor",
+ "travel_mm": 0.9170693901366258,
+ "dx_mm": -0.9087682319449675,
+ "advance_mm_cycle": -0.2574837634446929,
+ "amp": 2.628109963376682,
+ "cmd": 8.897543365188323,
+ "roll_deg": 13.11963285138652,
+ "failed": 0,
+ "power_mW": 61.5455490402135,
+ "mass_g": 41.976,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 162.1977505683899,
+ "config": {
+  "mu_f": 0.3,
+  "eta": 3.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "Kp": 1.0,
+  "Ki": 10.0,
+  "Kaw": 50.0,
+  "film_span": "continuous",
+  "dt": 0.001
+ },
+ "n_pegs": 0
+}

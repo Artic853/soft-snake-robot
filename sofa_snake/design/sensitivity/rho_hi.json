@@ -1,0 +1,22 @@
+{
+ "name": "rho_hi",
+ "T": 12.0,
+ "travel_mm": 769.7798129937145,
+ "dx_mm": 768.6722186743559,
+ "advance_mm_cycle": 403.95280629921757,
+ "amp": 9.179898904426313,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.666005972701783,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 79.40190946211635,
+ "mass_g": 46.836000000000006,
+ "wall_s": 166.41332840919495,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "rho": 1250.0
+ }
+}

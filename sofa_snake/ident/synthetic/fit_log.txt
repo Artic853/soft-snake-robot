@@ -1,0 +1,22 @@
+friction.csv:
+  forward  : mu 0.0119 from 5 pulls
+  backward : mu 0.0191 from 5 pulls
+  sideways : mu 0.0954 from 5 pulls
+driver.csv:
+  charge ramp 2934 V/s x C 51.0 nF -> I_drive 149.7 uA
+  open-circuit decay tau 8.0 s -> R_leak 1.57e+08 ohm -> resistivity 3.01e+11 ohm m
+breakdown.csv:
+  20 samples of 1.00 cm^2: Weibull m 8.9, scale 101.0 V/um -> 101.0 V/um at 1 cm^2
+dea_lag.csv:
+  fast lag tau 110 ms, creep 13.0% of the final bend with tau_c 14 s -> creep_beta 0.150
+ringdown.csv:
+  measured: ring 0.510 Hz, damping ratio 0.0594
+  iter 0: Es  50.00 kPa, rayleigh_k 0.0240 s -> 0.459 Hz, zeta 0.0404
+  iter 1: Es  61.85 kPa, rayleigh_k 0.0353 s -> 0.510 Hz, zeta 0.0605
+  iter 2: Es  61.85 kPa, rayleigh_k 0.0347 s -> 0.510 Hz, zeta 0.0595
+  iter 3: Es  61.85 kPa, rayleigh_k 0.0346 s -> 0.510 Hz, zeta 0.0594
+strip.csv:
+  iter 0: gain 1.000 -> model [ 3.23  7.34 13.17] vs measured [ 2.55  6.   10.36] 1/m
+  iter 1: gain 0.794 -> model [ 2.56  5.8  10.41] vs measured [ 2.55  6.   10.36] 1/m
+  iter 2: gain 0.797 -> model [ 2.57  5.83 10.45] vs measured [ 2.55  6.   10.36] 1/m
+wrote /home/claude/w/SofaSnake/sofa_snake/ident/measured_params.json: mu_f = 0.01186, mu_b_ratio = 1.607, eta = 8.043, I_drive = 0.0001497, rho_leak = 3.005e+11, weibull_m = 8.917, E_bd0 = 1.01e+08, tau = 0.11, creep_tau = 14, creep_beta = 0.15, Es = 6.185e+04, rayleigh_k = 0.03464, strip_gain = 0.7967

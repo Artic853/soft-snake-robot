@@ -1,0 +1,22 @@
+{
+ "name": "fiber_neo_coarse_8s",
+ "T": 8.0,
+ "travel_mm": 357.10698537953306,
+ "dx_mm": 357.0150197864171,
+ "advance_mm_cycle": 304.62739196652217,
+ "amp": 8.425423914654706,
+ "cmd": 8.897543365188323,
+ "roll_deg": 1.556231317366376,
+ "failed": 0,
+ "bd_events": 0,
+ "bd_per_hour": 0.0,
+ "power_mW": 76.21621902023581,
+ "mass_g": 41.976,
+ "wall_s": 202.2128348350525,
+ "config": {
+  "laminate": "film",
+  "film_span": "continuous",
+  "film_biaxial": false,
+  "body_model": "neohookean"
+ }
+}

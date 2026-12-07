@@ -1,0 +1,26 @@
+{
+ "name": "revd_real_driver",
+ "travel_mm": 43.740416195466636,
+ "dx_mm": 43.732404739589505,
+ "advance_mm_cycle": 12.77797567056346,
+ "amp": 5.079137779184658,
+ "cmd": 8.897543365188323,
+ "roll_deg": 8.147701411868077,
+ "failed": 0,
+ "power_mW": 60.940438943742514,
+ "mass_g": 40.7088,
+ "EI": 3.336825e-05,
+ "peg_force_mean_mN": 0.0,
+ "wall_s": 77.28027009963989,
+ "config": {
+  "mu_f": 0.01,
+  "eta": 10.0,
+  "n_layers": 40,
+  "laminate": "layered",
+  "Kp": 1.0,
+  "Ki": 10.0,
+  "Kaw": 50.0,
+  "I_drive": 0.0002
+ },
+ "n_pegs": 0
+}
